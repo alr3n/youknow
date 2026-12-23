@@ -1,0 +1,71 @@
+id: yk010
+slug: everest-loses
+category: Geography
+title: Everest isn't always the tallest
+hook: Measure from the center of the Earth, and Everest loses.
+mood: bright
+cover: {title: "Everest loses", beat: 5, at: 0.95}
+beats:
+  - say: "Measure from the center of the Earth, and Mount Everest loses."
+    text: "Everest loses"
+    scene: {type: bulge, mountains: true, done: true}
+    cues: {b: "loses"}
+  - say: "From sea level, it's no contest. Everest is {8,849|eight thousand, eight hundred forty-nine} meters high."
+    ground: day
+    text: "From sea level, it wins"
+    scene: {type: sea_level}
+    cues: {a: "Everest is"}
+  - say: "But the Earth isn't a perfect ball. It spins, and that makes it bulge in the middle. The equator sits about {21|twenty-one} kilometers farther from the center than the poles."
+    text: "Earth has a bulge"
+    scene: {type: bulge, gap: true}
+    cues: {spin: "It spins", gap: "about 21"}
+  - say: "Now meet Chimborazo, a volcano in Ecuador, one degree from the equator. From sea level, it's about two and a half kilometers shorter than Everest."
+    ground: day
+    text: "Meet Chimborazo"
+    cite: NOAA
+    scene: {type: sea_level}
+    cues: {b: "Now meet"}
+  - say: "But it's standing on the bulge. So its summit ends up about two kilometers farther from the center of the Earth."
+    text: "It's standing on the bulge"
+    cite: NOAA
+    scene: {type: bulge, mountains: true, done: true}
+    cues: {b: "farther from"}
+  - say: "And if you measure from base to peak? Then it's Mauna Kea, in Hawaii. Over ten thousand meters, and more than half of it is underwater."
+    text: "And there's a third winner"
+    cite: USGS
+    scene: {type: base_to_peak}
+    cues: {a: "Then it's"}
+  - say: "So what's the tallest mountain on Earth? That depends on where you start. Which one gets your vote?"
+    ground: day
+    text: "Which gets your vote?"
+    scene: {type: three_peaks}
+    cues: {b: "tallest", c: "on Earth", text: "Which one"}
+    quiet: [b, c]
+sources:
+  - {id: noaa, tier: primary, title: "What is the highest point on Earth as measured from Earth's center?", publisher: NOAA National Ocean Service, url: "https://oceanservice.noaa.gov/facts/highestpoint.html"}
+  - {id: loc, tier: primary, title: "Extremities of the Earth: farthest point from the center", publisher: Library of Congress, url: "https://blogs.loc.gov/maps/2020/11/extremities-of-the-earth-farthest-point-from-the-center-of-the-earth/"}
+  - {id: usgs, tier: primary, title: "How big are the Hawaiian volcanoes?", publisher: USGS, url: "https://www.usgs.gov/faqs/how-big-are-hawaiian-volcanoes"}
+  - {id: ls, tier: secondary, title: "Is Mount Everest really the tallest mountain on Earth?", publisher: Live Science, url: "https://www.livescience.com/32594-which-mountain-is-the-tallest-in-the-world.html"}
+  - {id: nssdc, tier: primary, title: Earth Fact Sheet, publisher: NASA, url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html"}
+claims:
+  - {text: "Chimborazo's summit is about 2 km (NOAA: 2,072 m) farther from Earth's center than Everest's", beats: [1, 5], sources: [noaa, loc], status: verified}
+  - {text: "Everest is 8,849 m above sea level", beats: [2, 7], sources: [ls], status: verified, note: "2020 joint survey: 8,848.86 m"}
+  - {text: "Equatorial radius exceeds polar radius by about 21 km", beats: [3], sources: [nssdc], status: verified, note: "6,378.137 - 6,356.75 = 21.4 km"}
+  - {text: "Chimborazo is about 6,268 m high and one degree south of the equator", beats: [4], sources: [noaa], status: verified, note: "NOAA figure; a newer survey says 6,263 m. 8,849 - 6,268 = 2,581 m"}
+  - {text: "Mauna Kea is about 10,210 m base to peak, 4,207 m of it above sea level", beats: [6], sources: [usgs], status: verified}
+fact_check:
+  verdict: pass
+  date: 2026-12-22
+  catch: "There are three honest answers to 'tallest mountain', depending on where you measure from."
+caption: |
+  Three mountains. Three different ways to be "the tallest". 🏔️
+
+  Sea level: Everest
+  Center of the Earth: Chimborazo
+  Base to peak: Mauna Kea
+
+  Which one gets your vote?
+
+  Sources: NOAA National Ocean Service, NASA, USGS, Live Science.
+  AI narration, human-reviewed.
+hashtags: [YouKnow, Geography, Everest, Earth, Science]

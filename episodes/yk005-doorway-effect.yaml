@@ -1,0 +1,63 @@
+id: yk005
+slug: doorway-effect
+category: Psychology
+title: Why you forget what you came for
+hook: You walk into a room and forget why. Psychologists blamed the door.
+mood: curious
+cover: {title: "Why did I come in here?", beat: 1, at: 0.93}
+beats:
+  - say: "You walk into a room, and forget why. Psychologists blamed the door."
+    ground: lilac
+    text: "Blame the door?"
+    scene: {type: rooms, simple: true}
+  - say: "In {2011|twenty eleven}, researchers had people carry objects through a virtual building. They forgot more after going through a doorway than after walking the same distance in one room."
+    ground: lilac
+    text: "Same distance, one difference"
+    cite: Radvansky et al., 2011
+    scene: {type: rooms}
+    cues: {go: "They forgot", stop: "in one room"}
+    quiet: [go, stop]
+  - say: "The idea? Your brain files life into scenes. A doorway ends one scene and starts the next. And what you were holding in mind gets left behind."
+    ground: day
+    text: "Your brain cuts to a new scene"
+    scene: {type: scenes_filed}
+    cues: {door: "A doorway"}
+  - say: "Great story. But in {2021|twenty twenty-one}, another team ran four experiments, in virtual reality and in real life. Overall, doorways made no significant difference."
+    text: "Then someone checked"
+    cite: BMC Psychology, 2021
+    scene: {type: four_tests}
+    cues: {go: "ran four"}
+    quiet: [go]
+  - say: "With one exception. When people's minds were already overloaded, going through doorways did trip up their memory."
+    ground: day
+    text: "Unless your mind is full"
+    cite: BMC Psychology, 2021
+    scene: {type: busy_mind}
+    cues: {load: "already overloaded", trip: "did trip"}
+    quiet: [load]
+  - say: "So maybe it isn't the door. It's the door, plus everything else on your mind. Now, what did you come in here for?"
+    ground: lilac
+    text: "What did you come in for?"
+    scene: {type: rooms, simple: true}
+    cues: {text: "Now, what"}
+sources:
+  - {id: rad, tier: primary, title: "Walking through doorways causes forgetting: Further explorations (Radvansky, Krawietz, Tamplin, 2011), QJEP 64(8)", publisher: Quarterly Journal of Experimental Psychology, url: "https://doi.org/10.1080/17470218.2011.571267"}
+  - {id: mcf, tier: primary, title: "Doorways do not always cause forgetting: a multimodal investigation (2021)", publisher: BMC Psychology, url: "https://link.springer.com/article/10.1186/s40359-021-00536-3"}
+  - {id: bps, tier: secondary, title: "How walking through a doorway increases forgetting", publisher: British Psychological Society, url: "https://www.bps.org.uk/research-digest/how-walking-through-doorway-increases-forgetting"}
+claims:
+  - {text: "2011: more forgetting after a doorway than after the same distance in one room, in a virtual environment", beats: [1, 2], sources: [rad, bps], status: verified}
+  - {text: "Explanation offered: doorways act as event boundaries", beats: [3], sources: [rad, bps], status: verified}
+  - {text: "2021: four experiments, virtual and physical, no significant overall effect of doorways", beats: [4], sources: [mcf], status: verified}
+  - {text: "2021: with added working-memory load, memory was more open to interference after doorways", beats: [5, 6], sources: [mcf], status: verified}
+fact_check:
+  verdict: pass
+  date: 2026-12-22
+  catch: "The famous result did not hold up overall when another team tried four versions; it showed up under mental load."
+caption: |
+  The "doorway effect" is one of the internet's favorite psychology facts. When another team tested it four different ways, the door alone wasn't enough.
+
+  Tag someone who walks into the kitchen and just stands there. 🚪
+
+  Sources: Radvansky et al. (2011), Quarterly Journal of Experimental Psychology. McFadyen et al. (2021), BMC Psychology.
+  AI narration, human-reviewed.
+hashtags: [YouKnow, Psychology, Memory, Brain, Science]

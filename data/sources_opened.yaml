@@ -1,0 +1,12 @@
+# Sources whose page or paper was actually opened and read during fact-checking.
+# Anything cited but missing here was only seen as a search extract, and the review desk says so.
+yk001: [facts, sheet]
+yk002: [plos14]
+yk003: [sky, tos, live]
+yk004: []
+yk005: [bps, mcf]
+yk006: [plos]
+yk007: []
+yk008: [hill, sleep, tab]
+yk009: []
+yk010: [noaa, usgs, ls, nssdc]

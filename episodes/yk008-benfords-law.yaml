@@ -1,0 +1,69 @@
+id: yk008
+slug: benfords-law
+category: Academic concepts
+title: Real numbers have a favorite digit
+hook: Faking numbers is harder than you think, because real ones have a favorite digit.
+mood: bright
+cover: {title: "Real numbers love the digit 1", beat: 3, at: 0.95}
+beats:
+  - say: "Real numbers have a favorite digit. And it can expose a fake."
+    ground: lilac
+    text: "Real numbers have a favorite"
+    scene: {type: digits, real: true}
+    cues: {one: "a favorite"}
+  - say: "Take the populations of cities. Look only at the first digit. You'd expect one to nine to turn up equally, about {11%|eleven percent} each."
+    ground: lilac
+    text: "You'd expect this"
+    scene: {type: digits}
+  - say: "They don't. About {30%|thirty percent} start with a one. Fewer than {5%|five percent} start with a nine."
+    ground: lilac
+    text: "You get this"
+    cite: Benford's law
+    scene: {type: digits}
+    cues: {real: "They don't", one: "start with a one", nine: "start with a nine"}
+  - say: "Why? Growth. To get from {100|one hundred} to {200|two hundred}, a number has to double. From {900|nine hundred} to {1,000|one thousand}, it only grows by a ninth. So growing things spend the longest starting with a one."
+    ground: day
+    text: "Ones last longer"
+    scene: {type: growth}
+    cues: {go: "To get from"}
+    quiet: [go]
+  - say: "An astronomer noticed it in {1881|eighteen eighty-one}, because the first pages of his book of logarithms were the most worn."
+    text: "The clue was a dirty book"
+    cite: Newcomb, 1881
+    scene: {type: log_book}
+    cues: {worn: "the first pages"}
+  - say: "Today, investigators use it to screen tax returns. Made-up numbers often break the pattern."
+    ground: day
+    text: "Made-up numbers break it"
+    cite: Nigrini, 1992
+    scene: {type: digits, fake: true}
+    cues: {fake: "Made-up"}
+  - say: "It isn't proof, and it doesn't fit everything, like heights or phone numbers. But it shows you where to look. So check your bank statement. What do yours start with?"
+    ground: lilac
+    text: "Try your bank statement"
+    scene: {type: digits, real: true}
+    cues: {text: "So check", one: "What do yours"}
+    quiet: [text]
+sources:
+  - {id: hill, tier: primary, title: "A Statistical Derivation of the Significant-Digit Law (T. P. Hill, 1995)", publisher: Statistical Science, via MIT OpenCourseWare, url: "https://ocw.mit.edu/courses/hst-508-quantitative-genomics-fall-2005/2336fc0608052c67fa90a24ddac62f6f_hill_stat_der_96.pdf"}
+  - {id: sleep, tier: primary, title: "Benford's law: a 'sleeping beauty' sleeping in the dirty pages of logarithmic tables", publisher: arXiv, url: "https://arxiv.org/pdf/1702.00554"}
+  - {id: tab, tier: primary, title: "Benford first-digit distribution and applications", publisher: arXiv, url: "https://arxiv.org/html/2601.02395v2"}
+claims:
+  - {text: "Benford's law: 30.1% of leading digits are 1, 4.6% are 9", beats: [1, 2, 3], sources: [tab, hill], status: verified, note: "log10(1 + 1/d); equal split would be 1/9 = 11.1%"}
+  - {text: "Steady (multiplicative) growth produces the pattern", beats: [4], sources: [hill], status: verified, note: "100 to 200 is +100%; 900 to 1,000 is +11.1% = one ninth"}
+  - {text: "Simon Newcomb, 1881, from worn early pages of logarithm tables", beats: [5], sources: [sleep], status: verified}
+  - {text: "Used to screen tax returns since Nigrini's 1992 thesis; not conclusive on its own", beats: [6, 7], sources: [sleep, tab], status: verified}
+fact_check:
+  verdict: pass
+  date: 2026-12-22
+  catch: "It is a screening clue, not proof of fraud, and it fails for data with a narrow range or assigned numbers."
+caption: |
+  Pull up your bank statement and count how many amounts start with a 1. Then count the 9s.
+
+  It's called Benford's law. It isn't proof of anything on its own, but it's one way investigators decide where to look.
+
+  What did you get? 🔢
+
+  Sources: T. P. Hill (1995), Statistical Science. "Sleeping beauty" review of Benford's law, arXiv 1702.00554.
+  AI narration, human-reviewed.
+hashtags: [YouKnow, Math, Statistics, Data, LearnOnFacebook]

@@ -1,0 +1,10 @@
+kokoro-onnx>=0.6.1,<0.7
+onnx>=1.17
+numpy
+PyYAML
+requests
+segno
+soundfile
+opencv-python-headless
+tzdata
+pytest

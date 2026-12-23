@@ -1,0 +1,64 @@
+id: yk009
+slug: what-stars-are-made-of
+category: History
+title: She was right, and had to write that she wasn't
+hook: In 1925, a student worked out what stars are made of. Then she had to write that it was probably wrong.
+mood: wonder
+cover: {title: "She was right about the stars", beat: 3, at: 0.95}
+beats:
+  - say: "In {1925|nineteen twenty-five}, a student worked out what stars are made of. Then, in her thesis, she called it almost certainly wrong."
+    text: "She was right"
+    scene: {type: thesis}
+  - say: "Back then, astronomers thought stars had the same ingredients as Earth. Iron, silicon, and the rest, just much hotter."
+    text: "They thought: like Earth, but hot"
+    cite: Smithsonian Magazine
+    scene: {type: star_mix}
+  - say: "Cecilia Payne studied starlight. Each element leaves its own dark lines in the colors, and she worked out what those lines really meant."
+    text: "Reading the starlight"
+    cite: Harvard CfA
+    scene: {type: spectrum}
+    cues: {lines: "its own dark lines"}
+  - say: "Her answer: stars are overwhelmingly hydrogen and helium."
+    text: "Mostly hydrogen and helium"
+    cite: AMNH
+    scene: {type: star_mix, after: true}
+    cues: {switch: "overwhelmingly"}
+  - say: "Henry Norris Russell, one of the top astronomers alive, told her that was clearly impossible. So in her thesis, she called her own result almost certainly not real."
+    text: "“Clearly impossible”"
+    cite: AMNH
+    scene: {type: thesis}
+    cues: {quote: "almost certainly"}
+  - say: "Four years later, Russell reached the same conclusion. He did mention her work, but for a long time, others gave him the credit."
+    text: "Four years later"
+    scene: {type: years, a: ["1925", "Payne", "says hydrogen"], b: ["1929", "Russell", "agrees"]}
+    cues: {b: "Russell reached"}
+  - say: "One astronomer later called hers the most brilliant {PhD|P H D} thesis ever written in astronomy. So next time you look up, remember who figured it out."
+    text: "Remember her name: Cecilia Payne"
+    scene: {type: star_mix, held: true}
+    cues: {text: "So next"}
+    quiet: [text]
+sources:
+  - {id: amnh, tier: primary, title: Cecilia Payne and the Composition of the Stars, publisher: American Museum of Natural History, url: "https://www.amnh.org/learn-teach/curriculum-collections/cosmic-horizons-book/cecilia-payne-profile"}
+  - {id: cfa, tier: primary, title: Education and Doctoral Thesis, publisher: Harvard Plate Stacks (Center for Astrophysics), url: "https://platestacks.cfa.harvard.edu/cecilia-payne-gaposchkin/education-and-doctoral-thesis"}
+  - {id: jahh, tier: primary, title: "Journal of Astronomical History and Heritage 13, 139 (2010)", publisher: NASA ADS, url: "https://adsabs.harvard.edu/pdf/2010JAHH...13..139D"}
+  - {id: smith, tier: secondary, title: "A century ago, Cecilia Payne-Gaposchkin showed us what stars are made of", publisher: Smithsonian Magazine, url: "https://www.smithsonianmag.com/science-nature/a-century-ago-pioneering-astrophysicist-cecilia-payne-gaposchkin-showed-us-what-stars-are-made-of-180986193/"}
+claims:
+  - {text: "Her 1925 thesis found stars are mainly hydrogen and helium", beats: [1, 3, 4], sources: [amnh, cfa], status: verified}
+  - {text: "Scientists had assumed stars had Earth-like composition", beats: [2], sources: [smith, amnh], status: verified}
+  - {text: "Russell called the result 'clearly impossible'; the thesis says 'almost certainly not real'", beats: [1, 5], sources: [amnh, cfa], status: verified}
+  - {text: "Russell reached the same conclusion in 1929, briefly acknowledged her, and was often credited", beats: [6], sources: [jahh, smith], status: verified}
+  - {text: "Otto Struve called it the most brilliant PhD thesis ever written in astronomy", beats: [7], sources: [cfa, smith], status: verified}
+fact_check:
+  verdict: pass
+  date: 2026-12-22
+  catch: "Russell did not simply steal it: he acknowledged her work briefly. Later writers dropped her name."
+caption: |
+  Cecilia Payne worked out what stars are made of, and was persuaded to call it "almost certainly not real" in her own thesis.
+
+  She was right. ⭐
+
+  Who else should be in the textbooks? Tell us and we'll look into it.
+
+  Sources: American Museum of Natural History, Harvard Plate Stacks, Smithsonian Magazine.
+  AI narration, human-reviewed.
+hashtags: [YouKnow, WomenInScience, Astronomy, History, Space]

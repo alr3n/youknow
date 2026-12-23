@@ -1,0 +1,67 @@
+id: yk007
+slug: broken-qr
+category: Technology
+title: The code that heals itself
+hook: You can punch holes in a QR code and it still works.
+mood: bright
+cover: {title: "This still scans", beat: 2, at: 0.9}
+beats:
+  - say: "You can punch holes in a QR code, and it still works."
+    text: "Three holes. Still works."
+    scene: {type: qr, qr_text: "Now YouKnow.", damage: true}
+    cues: {a: "punch holes"}
+  - say: "Not convinced? Take a screenshot, and scan this one."
+    text: "Screenshot it. Scan it."
+    scene: {type: qr, qr_text: "Now YouKnow.", damage: true, held: true}
+    pause: 0.9
+  - say: "It works because the code doesn't only hold the message. It also holds backup numbers, calculated from the message."
+    ground: day
+    text: "It carries backup numbers"
+    cite: qrcode.com
+    scene: {type: qr_parts, qr_text: "Now YouKnow."}
+    cues: {msg: "hold the message", extra: "backup numbers"}
+    quiet: [msg]
+  - say: "Picture four points on a straight line. Lose any two, and you can still redraw the line, and get them back."
+    ground: day
+    text: "Lose two, keep the line"
+    scene: {type: lost_points}
+    cues: {lose: "Lose any", redraw: "still redraw"}
+  - say: "QR codes use the same idea, with fancier curves. On the toughest setting, up to about {30%|thirty percent} of the code's data can be rebuilt."
+    text: "Up to 30% can be rebuilt"
+    cite: Denso Wave
+    scene: {type: qr, qr_text: "Now YouKnow.", damage: true}
+    cues: {a: "up to about"}
+  - say: "But don't cover the three big corner squares. That's how your camera finds the code. Hide one, and scanning can fail."
+    text: "Never cover a corner"
+    cite: Denso Wave
+    scene: {type: qr, qr_text: "Now YouKnow.", corners: true}
+    cues: {corners: "the three big", cover: "Hide one"}
+  - say: "It was invented in {1994|nineteen ninety-four}, to track car parts. So, did yours scan?"
+    text: "Did yours scan?"
+    cite: Denso Wave
+    scene: {type: qr, qr_text: "Now YouKnow.", damage: true, held: true}
+    cues: {text: "So, did"}
+sources:
+  - {id: ec, tier: primary, title: "QR Code error correction", publisher: "Denso Wave, qrcode.com", url: "https://www.qrcode.com/en/about/standards.html/error_correction.html"}
+  - {id: dw, tier: primary, title: "What is a QR Code?", publisher: Denso Wave, url: "https://www.denso-wave.com/en/adcd/fundamental/2dcode/qrc/index.html"}
+  - {id: jpo, tier: primary, title: "The story of the QR code", publisher: Japan Patent Office, url: "https://www.jpo.go.jp/e/news/koho/innovation/01_qrcode_e.html"}
+claims:
+  - {text: "The damaged code shown on screen really decodes", beats: [1, 2, 7], sources: [ec], status: verified, note: "Tested automatically on the rendered frame in tests/test_pipeline.py"}
+  - {text: "QR codes carry error-correction codewords calculated from the message", beats: [3, 4], sources: [ec, dw], status: verified}
+  - {text: "Level H can restore about 30% of codewords", beats: [5], sources: [ec], status: verified}
+  - {text: "Three corner patterns are used to locate the code", beats: [6], sources: [dw], status: verified}
+  - {text: "Announced in 1994, developed to track automotive parts", beats: [7], sources: [jpo, dw], status: verified}
+fact_check:
+  verdict: pass
+  date: 2026-12-22
+  catch: "30% is a ceiling, not a promise. It is 30% of the data blocks, and where the damage lands matters."
+caption: |
+  We really did punch three holes in this QR code. Screenshot it and try. 📱
+
+  One rule: leave the big corner squares alone.
+
+  Tell us in the comments: did it scan?
+
+  Sources: Denso Wave (qrcode.com), Japan Patent Office.
+  AI narration, human-reviewed.
+hashtags: [YouKnow, Technology, QRCode, Math, Engineering]

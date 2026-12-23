@@ -1,0 +1,62 @@
+id: yk006
+slug: you-glow
+category: Discoveries
+title: You are glowing right now
+hook: You are glowing right now. You just can't see it.
+mood: wonder
+cover: {title: "You are glowing right now", beat: 1, at: 0.95}
+beats:
+  - say: "You are glowing right now. You just can't see it."
+    text: "You're glowing"
+    scene: {type: glow, from: 0.1, to: 1, dur: 1.6}
+  - say: "In {2009|two thousand nine}, scientists in Japan put volunteers in total darkness, in front of an extremely sensitive camera. And it picked up light, coming from their skin."
+    text: "A camera in the dark"
+    cite: PLoS ONE, 2009
+    scene: {type: glow, from: 0, to: 0.9, camera: true}
+    cues: {lit: "And it picked"}
+  - say: "This isn't body heat. It's a tiny amount of light, given off by the chemistry that keeps your cells running."
+    text: "It isn't heat"
+    cite: PLoS ONE, 2009
+    scene: {type: photons}
+  - say: "How faint? About a thousand times weaker than your eyes can detect."
+    text: "1,000 times too faint"
+    cite: PLoS ONE, 2009
+    scene: {type: thousand}
+    cues: {one: "weaker than"}
+  - say: "And it changes through the day. Low in the morning, and brightest around four in the afternoon. Your face glows the most."
+    text: "Brightest at 4 pm"
+    cite: PLoS ONE, 2009
+    scene: {type: day_curve}
+    cues: {low: "Low in", peak: "brightest around", text: "brightest around"}
+    quiet: [low, text]
+  - say: "The catch? It was a small study, just five people. But we love how the paper opens. The human body literally glimmers."
+    text: "Only five volunteers"
+    cite: PLoS ONE, 2009
+    scene: {type: glow, from: 1, to: 1, five: true}
+    cues: {five: "just five"}
+  - say: "So if anyone asks, you look your brightest at four p.m."
+    text: "Look your brightest at 4 pm"
+    scene: {type: glow, from: 0.6, to: 1}
+sources:
+  - {id: plos, tier: primary, title: "Imaging of Ultraweak Spontaneous Photon Emission from Human Body Displaying Diurnal Rhythm (Kobayashi, Kikuchi, Okamura, 2009)", publisher: PLoS ONE, url: "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC2707605/"}
+  - {id: natgeo, tier: secondary, title: Photographing the glow of the human body, publisher: National Geographic, url: "https://www.nationalgeographic.com/science/article/photographing-the-glow-of-the-human-body"}
+claims:
+  - {text: "The body emits visible light about 1,000 times below what the naked eye can detect", beats: [1, 4], sources: [plos, natgeo], status: verified}
+  - {text: "Imaged in 2009 with a cryogenic CCD camera", beats: [2], sources: [plos], status: verified}
+  - {text: "Linked to energy metabolism; the pattern differs from thermal images", beats: [3], sources: [plos], status: verified}
+  - {text: "Lowest in the morning, peak around 16:00; the face emits more than the body", beats: [5, 7], sources: [plos], status: verified}
+  - {text: "Five volunteers; abstract opens 'The human body literally glimmers.'", beats: [6], sources: [plos], status: verified}
+fact_check:
+  verdict: pass
+  date: 2026-12-22
+  catch: "The daily rhythm comes from a single small study of five volunteers."
+caption: |
+  "The human body literally glimmers." That's the first line of an actual scientific paper.
+
+  You peak around 4 pm, at least according to one small study of five people. ✨
+
+  Tag someone who glows.
+
+  Source: Kobayashi, Kikuchi & Okamura (2009), PLoS ONE.
+  AI narration, human-reviewed.
+hashtags: [YouKnow, HumanBody, Biology, Science, Discovery]

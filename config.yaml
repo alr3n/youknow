@@ -1,0 +1,33 @@
+# YouKnow settings. Everything you are likely to change lives here.
+brand:
+  name: YouKnow
+  promise: The fact, plus the part everyone leaves out.
+
+voice:
+  engine: kokoro          # open source, runs offline, Apache-2.0
+  name: af_heart          # other good ones: am_michael, bf_emma, bm_george
+  lang: en-us
+  speed: 1.06
+  gap: 0.28               # silence between beats, seconds
+
+video:
+  fps: 30
+  width: 1080
+  height: 1920
+  workers: 4              # parallel browsers; use your CPU core count
+
+audio:
+  music_db: -23           # music level relative to the voice
+  loudness: -14           # final LUFS
+
+schedule:
+  timezone: Asia/Manila   # ASSUMPTION - set this to where your audience is
+  slots: ["18:40", "12:10", "21:10"]   # best first; a starting guess until you have data
+  # How many videos go out on day 1, day 2, ... The last number repeats.
+  ramp: [3, 1]            # change to [3] for three every day
+
+publishing:
+  graph_version: v27.0
+  ai_label: true          # tells Facebook the video was made with AI. Meta requires it for realistic AI voices.
+  auto_approve: false     # true = videos that pass every check skip your review
+  auto_approve_after: 10  # ...but only once you have approved this many by hand

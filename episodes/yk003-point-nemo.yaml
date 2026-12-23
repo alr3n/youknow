@@ -1,0 +1,64 @@
+id: yk003
+slug: point-nemo
+category: Geography
+title: The loneliest place on Earth is full of spaceships
+hook: There's a spot in the ocean where the nearest people are often in space.
+mood: wonder
+cover: {title: "The loneliest place on Earth", beat: 2, at: 0.93}
+beats:
+  - say: "There's a spot in the ocean where the nearest people are often in space."
+    text: "The nearest people are in space"
+    scene: {type: nemo_height}
+    cues: {up: "the nearest people"}
+    quiet: [up]
+  - say: "It's called Point Nemo, in the South Pacific. The nearest land is about {2,700|two thousand seven hundred} kilometers away. Three tiny islands, all the same distance."
+    text: "Point Nemo"
+    cite: NOAA figure, via Sky at Night
+    scene: {type: nemo_map}
+    cues: {land: "The nearest land"}
+  - say: "Now look up. The International Space Station orbits about {400|four hundred} kilometers above Earth. When it passes over, its crew is far closer than anyone on land."
+    text: "Look up instead"
+    scene: {type: nemo_height}
+    cues: {up: "about 400", across: "far closer"}
+  - say: "Nobody found this place by sailing there. In {1992|nineteen ninety-two}, a survey engineer worked it out on a computer."
+    text: "Found by a computer"
+    scene: {type: nemo_map, search: true}
+    cues: {found: "worked it out"}
+  - say: "And because it's so empty, space agencies crash old spacecraft in the area. Almost {300|three hundred} since the {1970s|nineteen seventies}, including the Russian space station Mir."
+    text: "So it became a graveyard"
+    cite: Live Science
+    scene: {type: nemo_grave}
+    cues: {count: "crash old", mir: "Mir"}
+    quiet: [count]
+  - say: "One day, the Space Station is planned to end up there too. The loneliest place on Earth, and it's full of spaceships. Would you sail there?"
+    text: "Would you sail there?"
+    scene: {type: nemo_grave, held: true, label: Space Station}
+    cues: {mir: "end up", text: "Would you"}
+    quiet: [mir]
+sources:
+  - {id: sky, tier: secondary, title: "If you were at Earth's Point Nemo, the closest humans to you would be astronauts (cites NOAA's National Ocean Service)", publisher: BBC Sky at Night Magazine, url: "https://www.skyatnightmagazine.com/earth-from-space/point-nemo"}
+  - {id: tos, tier: primary, title: "Oceanography 23(3), Wessel et al.", publisher: The Oceanography Society, url: "https://tos.org/oceanography/assets/docs/23-3_wessel.pdf"}
+  - {id: live, tier: secondary, title: "What is Point Nemo, where the ISS will go to die?", publisher: Live Science, url: "https://www.livescience.com/planet-earth/rivers-oceans/what-is-point-nemo-the-remote-watery-satellite-graveyard-where-the-iss-will-go-to-die"}
+  - {id: gwr, tier: secondary, title: Remotest spot from land, publisher: Guinness World Records, url: "https://www.guinnessworldrecords.com/world-records/66641-remotest-spot-from-land"}
+  - {id: qz, tier: secondary, title: "There's a spaceship graveyard deep under the Pacific Ocean", publisher: Quartz, url: "https://qz.com/spacex-spacecraft-point-nemo-pacific-ocean-1851620947"}
+claims:
+  - {text: "Point Nemo is about 2,688 km from the nearest land", beats: [2, 3], sources: [sky, gwr], status: verified}
+  - {text: "It is equidistant from three points of land", beats: [2], sources: [sky, live], status: verified}
+  - {text: "The ISS orbits about 400 km (250 miles) up, so its crew is often nearest", beats: [1, 3], sources: [sky, live], status: verified}
+  - {text: "Located by calculation in 1992 by survey engineer Hrvoje Lukatela", beats: [4], sources: [sky], status: verified}
+  - {text: "Almost 300 retired craft brought down in the region since the 1970s, including Mir (2001)", beats: [5], sources: [live, qz], status: verified, note: "Counts vary by source, from 161 to 300. Live Science gives the total; Mir is from the second source."}
+  - {text: "The ISS is planned to be brought down there", beats: [6], sources: [live], status: verified}
+fact_check:
+  verdict: pass
+  date: 2026-12-22
+  catch: "The astronauts are only nearest when the station passes over, so the script says 'often'."
+caption: |
+  At Point Nemo, the closest humans to you are often the ones flying overhead on the Space Station.
+
+  And the seabed around it is where old spacecraft go to retire. 🛰️
+
+  Would you sail there?
+
+  Sources: BBC Sky at Night Magazine (citing NOAA), Live Science, Guinness World Records.
+  AI narration, human-reviewed.
+hashtags: [YouKnow, Geography, Ocean, Space, PointNemo]

@@ -1,0 +1,61 @@
+id: yk001
+slug: venus-day
+category: Space
+title: The planet where a day beats a year
+hook: On Venus, a day lasts longer than a year. And yet the Sun comes up twice a year.
+mood: wonder
+cover: {title: "A day longer than a year?", beat: 5, at: 0.96}
+beats:
+  - say: "On Venus, a day lasts longer than a year. And yet, the Sun comes up about twice a year."
+    text: "A day longer than a year"
+    scene: {type: venus_orbit, from: 0, to: 243}
+    cues: {go: "a day lasts"}
+    quiet: [go]
+  - say: "Venus takes {225|two hundred twenty-five} Earth days to go once around the Sun. But to spin just once, it needs {243|two hundred forty-three}."
+    text: "Slow orbit. Slower spin."
+    cite: NASA
+    scene: {type: two_days}
+    cues: {b: "225", a: "243"}
+  - say: "So yes, one spin takes longer than one year. But here's the catch. Venus spins backwards."
+    text: "It spins backwards"
+    cite: NASA
+    scene: {type: venus_orbit, from: 0, to: 60}
+    cues: {text: "Venus spins", go: "But here's"}
+    quiet: [go]
+  - say: "Earth turns the same way it orbits. So after one full spin, we still have to turn a little extra to face the Sun again."
+    ground: day
+    text: "Earth needs a bit extra"
+    scene: {type: earth_day}
+    cues: {extra: "a little extra"}
+  - say: "On Venus, spin and orbit run in opposite directions, so the Sun comes back early. From one sunrise to the next takes just {117|one hundred seventeen} Earth days."
+    text: "Sunrise to sunrise: 117 days"
+    cite: NASA
+    scene: {type: venus_orbit, from: 0, to: 116.75}
+    cues: {go: "so the Sun", stop: "117", text: "From one sunrise"}
+    quiet: [go]
+  - say: "So a day on Venus is either longer than its year, or about half of it. Which one would you call a day?"
+    ground: day
+    text: "Which one is a day?"
+    scene: {type: two_days}
+    cues: {a: "longer than", b: "its year", c: "about half", text: "Which one"}
+sources:
+  - {id: facts, tier: primary, title: "Venus: Facts", publisher: NASA Science, url: "https://science.nasa.gov/venus/venus-facts/"}
+  - {id: sheet, tier: primary, title: Venus Fact Sheet, publisher: NASA NSSDC, url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/venusfact.html"}
+  - {id: litho, tier: primary, title: Venus Lithograph, publisher: NASA, url: "https://www.nasa.gov/sites/default/files/files/Venus_Lithograph.pdf"}
+claims:
+  - {text: "Venus orbits the Sun in about 225 Earth days (224.7)", beats: [2], sources: [facts, sheet], status: verified}
+  - {text: "One rotation takes about 243 Earth days", beats: [1, 2, 3], sources: [facts, sheet], status: verified}
+  - {text: "Its rotation is retrograde", beats: [3, 5], sources: [facts, sheet], status: verified}
+  - {text: "One solar day is about 117 Earth days", beats: [1, 5, 6], sources: [sheet, litho], status: verified, note: "NASA fact sheet: length of day 2,802 hours = 116.75 days. (NASA's Venus facts page words this as sunrise to sunset, which does not match its own fact sheet.) Also follows from 1/(1/224.7 + 1/243.02) = 116.75; tested in tests/test_pipeline.py"}
+fact_check:
+  verdict: pass
+  date: 2026-12-22
+  catch: "'A day is longer than a year' is only true for one spin. Sunrise to sunrise is about half a Venus year."
+caption: |
+  A day on Venus is longer than its year. It's also about half its year. Both are true, and it comes down to what you count as a "day".
+
+  Which one would you pick? 🪐
+
+  Sources: NASA Science (Venus: Facts), NASA Venus Fact Sheet.
+  AI narration, human-reviewed.
+hashtags: [YouKnow, Space, Venus, Astronomy, LearnOnFacebook]

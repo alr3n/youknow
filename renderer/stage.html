@@ -1,0 +1,20 @@
+<!doctype html><meta charset="utf-8">
+<style>
+@font-face{font-family:Bri;src:url(fonts/bricolage.woff2);font-weight:200 800;font-stretch:75% 100%}
+@font-face{font-family:Atk;src:url(fonts/atkinson-400.woff2);font-weight:400}
+@font-face{font-family:Atk;src:url(fonts/atkinson-600.woff2);font-weight:600}
+*{margin:0;box-sizing:border-box}
+body{width:1080px;height:1920px;overflow:hidden;position:relative;font-family:Bri}
+.layer{position:absolute;inset:0}
+.layer svg{position:absolute;inset:0}
+svg text{font-family:Bri;font-weight:700}
+svg text.a{font-family:Atk;font-weight:600}
+.head{position:absolute;left:84px;top:318px;width:860px;font:800 90px/0.98 Bri;letter-spacing:-.025em;text-wrap:balance}
+.cap{position:absolute;left:84px;top:1318px;width:860px;font:700 60px/1.14 Bri;letter-spacing:-.01em}
+.cap span{opacity:.38}.cap span.on{opacity:1}
+.cite{position:absolute;right:84px;top:226px;font:600 27px Atk;opacity:.72}
+#mark{position:absolute;left:0;top:0}
+</style>
+<div id="prev" class="layer"></div><div id="cur" class="layer"></div>
+<svg id="mark" width="1080" height="1920"></svg>
+<script src="lib.js"></script>

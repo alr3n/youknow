@@ -1,0 +1,71 @@
+id: yk004
+slug: stick-and-earth
+category: History
+title: He measured the Earth with a shadow
+hook: Over two thousand years ago, a librarian measured the whole Earth with a shadow.
+mood: curious
+cover: {title: "One stick. One planet.", beat: 4, at: 0.97}
+beats:
+  - say: "Over two thousand years ago, a librarian measured the whole Earth. With a shadow."
+    ground: day
+    text: "Measured with a shadow"
+    scene: {type: two_sticks, curved: true, angle: true}
+    cues: {angle: "With a shadow"}
+  - say: "His name was Eratosthenes. He'd heard that in Syene, in southern Egypt, the noon Sun on the longest day shone straight down a well. No shadow."
+    ground: day
+    text: "In Syene, no shadow"
+    cite: APS News
+    scene: {type: two_sticks, one: true}
+  - say: "But up north in Alexandria, at noon on the same day, a stick did cast a shadow. The angle was about seven degrees."
+    ground: day
+    text: "In Alexandria, a shadow"
+    cite: APS News
+    scene: {type: two_sticks, curved: true, angle: true}
+    cues: {stick: "a stick", angle: "The angle"}
+  - say: "On flat ground, under a Sun that far away, both places would match. They didn't. So the ground between them had to curve."
+    ground: day
+    text: "So the ground must curve"
+    scene: {type: two_sticks}
+    cues: {bend: "So the ground", text: "So the ground"}
+  - say: "{7.2|Seven point two} degrees is one fiftieth of a circle. So he took the distance between the cities, about {5,000|five thousand} stadia, and multiplied by fifty."
+    ground: lilac
+    text: "One slice of fifty"
+    cite: APS News
+    scene: {type: fifty}
+    cues: {times: "and multiplied", total: "fifty."}
+    quiet: [total]
+  - say: "How close was he? The catch is, nobody's sure how long his stadion was. Depending on who you ask, he was nearly perfect, or about {16%|sixteen percent} too big."
+    ground: day
+    text: "How close was he?"
+    cite: APS News
+    scene: {type: estimate}
+    cues: {range: "Depending on"}
+  - say: "Either way: one stick, one shadow, one planet. What would you measure?"
+    ground: day
+    text: "What would you measure?"
+    scene: {type: two_sticks, curved: true, angle: true}
+    cues: {text: "What would"}
+sources:
+  - {id: aps, tier: primary, title: "This Month in Physics History: Eratosthenes measures the Earth", publisher: American Physical Society, url: "https://www.aps.org/apsnews/2006/06/eratosthenes-measures-earth"}
+  - {id: linda, tier: secondary, title: "Scientist of the Day: Eratosthenes of Cyrene", publisher: Linda Hall Library, url: "https://www.lindahall.org/about/news/scientist-of-the-day/eratosthenes-of-cyrene"}
+  - {id: ebsco, tier: secondary, title: "Eratosthenes measures Earth's circumference", publisher: EBSCO Research Starters, url: "https://www.ebsco.com/research-starters/history/eratosthenes-measures-earths-circumference"}
+claims:
+  - {text: "Around 240 BC Eratosthenes, librarian at Alexandria, estimated Earth's circumference", beats: [1, 2], sources: [aps, linda], status: verified}
+  - {text: "At Syene the solstice noon Sun was reported to be directly overhead", beats: [2], sources: [aps], status: verified}
+  - {text: "The shadow angle at Alexandria was about 7.2 degrees, 1/50 of a circle", beats: [3, 5], sources: [aps], status: verified}
+  - {text: "Distance taken as about 5,000 stadia, giving 250,000", beats: [5], sources: [aps], status: verified}
+  - {text: "Stadion estimates give roughly 24,000 to 29,000 miles, against about 24,860 for the polar circumference", beats: [6], sources: [aps], status: verified, note: "29,000 / 24,860 = 1.166"}
+fact_check:
+  verdict: pass
+  date: 2026-12-22
+  catch: "His accuracy is often oversold. It depends on the length of the stadion, which is disputed."
+caption: |
+  No satellites. No plane. Just a stick, a shadow and some very good geometry.
+
+  The part that's usually left out: we don't know exactly how accurate he was, because nobody is sure how long his unit was.
+
+  What would you measure? 📐
+
+  Sources: American Physical Society (APS News), Linda Hall Library.
+  AI narration, human-reviewed.
+hashtags: [YouKnow, History, Geometry, Science, Eratosthenes]
