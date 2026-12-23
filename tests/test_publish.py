@@ -32,7 +32,7 @@ class Fake(http.server.BaseHTTPRequestHandler):
             assert int(self.headers["file_size"]) == len(body) > 1000
             v["bytes"] = len(body)
             return self.out({"success": True})
-        assert self.headers["Authorization"] == "Bearer tok" and self.path == "/v27.0/PAGE/video_reels"
+        assert self.headers["Authorization"] == "Bearer tok" and self.path == "/v27.0/1505541999313671/video_reels"
         q = {k: v[0] for k, v in urllib.parse.parse_qs(body.decode()).items()}
         Fake.log.append(q)
         if q["upload_phase"] == "start":
@@ -59,8 +59,8 @@ class Fake(http.server.BaseHTTPRequestHandler):
             return self.out({"data": [{"name": m, "values": [{"value": val}]}]})
         if q.get("fields") == ["status"]:
             return self.out({"status": {"video_status": "upload_complete", "uploading_phase": {"status": "complete"}}})
-        if u.path.endswith("/PAGE"):
-            return self.out({"id": "PAGE", "name": "YouKnow", "followers_count": 12})
+        if u.path.endswith("/1505541999313671"):
+            return self.out({"id": "1505541999313671", "name": "YouKnow", "followers_count": 12})
         self.out({"length": 43.5, "likes": {"summary": {"total_count": 50}}, "comments": {"summary": {"total_count": 5}}})
 
 
@@ -70,7 +70,7 @@ def fb(monkeypatch, tmp_path):
     threading.Thread(target=srv.serve_forever, daemon=True).start()
     Fake.log, Fake.vids, Fake.fail_finish = [], {}, False
     monkeypatch.setattr(facebook, "GRAPH", f"http://127.0.0.1:{srv.server_port}")
-    monkeypatch.setenv("FB_PAGE_ID", "PAGE")
+    monkeypatch.setenv("FB_PAGE_ID", "1505541999313671")
     monkeypatch.setenv("FB_PAGE_TOKEN", "tok")
     monkeypatch.setenv("NO_PROXY", "127.0.0.1")
     monkeypatch.setattr(store, "FILE", tmp_path / "calendar.csv")
@@ -167,9 +167,9 @@ def test_connect_saves_only_the_page_token(fb, monkeypatch, tmp_path, capsys):
     monkeypatch.setattr("getpass.getpass", lambda *_: next(answers))
     monkeypatch.setattr(yk, "ROOT", tmp_path)
     monkeypatch.setattr(requests, "get", lambda *a, **k: type("R", (), {"json": lambda s: {"access_token": "LONGUSER"}})())
-    monkeypatch.setattr(facebook, "call", lambda *a, **k: {"data": [{"id": "9", "name": "YouKnow", "access_token": "PAGETOK", "tasks": ["CREATE_CONTENT"]}]})
+    monkeypatch.setattr(facebook, "call", lambda *a, **k: {"data": [{"id": "9", "name": "Other", "access_token": "NO", "tasks": ["CREATE_CONTENT"]}, {"id": "1505541999313671", "name": "YouKnow", "access_token": "PAGETOK", "tasks": ["CREATE_CONTENT"]}]})
     yk.connect(None)
-    assert (tmp_path / ".env").read_text() == "FB_PAGE_ID=9\nFB_PAGE_TOKEN=PAGETOK\n"
+    assert (tmp_path / ".env").read_text() == "FB_PAGE_ID=1505541999313671\nFB_PAGE_TOKEN=PAGETOK\n"
     assert (tmp_path / ".env").stat().st_mode & 0o077 == 0
     shown = capsys.readouterr().out
     assert not any(x in shown for x in ("sekret", "PAGETOK", "LONGUSER"))
@@ -180,3 +180,24 @@ def test_hand_posted_video_is_never_posted_again(fb):
     with pytest.raises(SystemExit, match="by hand"):
         review.approve("yk007")
     assert facebook.push(pause=0) == [] and Fake.log == []
+
+
+def test_any_other_page_is_refused(fb, monkeypatch):
+    monkeypatch.setenv("FB_PAGE_ID", "42")
+    review.approve("yk007")
+    with pytest.raises(SystemExit, match="only allows Page"):
+        facebook.push(pause=0)
+    assert Fake.log == []
+
+
+def test_access_check_only_reads(monkeypatch):
+    asked = []
+
+    def call(method, path, token, **k):
+        asked.append(method)
+        if path == "me/permissions":
+            return {"data": [{"permission": "pages_show_list", "status": "granted"}, {"permission": "pages_manage_posts", "status": "declined"}]}
+        return {"data": [{"id": "1505541999313671", "name": "YouKnow", "tasks": ["ANALYZE"], "is_published": True}]}
+    monkeypatch.setattr(facebook, "call", call)
+    text = "\n".join(facebook.access_report("tok"))
+    assert set(asked) == {"GET"} and "NO   pages_manage_posts" in text and "Can create posts: NO" in text and "Can read results: yes" in text

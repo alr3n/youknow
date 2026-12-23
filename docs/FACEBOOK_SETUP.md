@@ -22,15 +22,23 @@ You need: your own Facebook login with full control of the Page, and a link to a
 
 ### 1. Make the app
 1. Go to [developers.facebook.com](https://developers.facebook.com), register, and choose **My Apps > Create App**.
-2. Pick the use case for managing a Page. Add these permissions: `pages_show_list`, `pages_read_engagement`, `pages_manage_posts`. Also add `read_insights`, which the statistics use.
+2. Pick the use case **Manage everything on your Page**, then **Customize** it. Meta adds `business_management` and `pages_show_list` itself. Click **Add** next to: `pages_read_engagement`, `read_insights` and, when you are ready to publish, `pages_manage_posts`.
 3. Under **App settings > Basic**, copy the **App ID** and **App secret**.
 
 ### 2. Get a login token
 1. Open [Graph API Explorer](https://developers.facebook.com/tools/explorer) and select your app.
 2. Add the four permissions above, press **Generate Access Token**, and tick your YouKnow Page.
-3. Copy the token. It lasts a short time, so do step 3 straight away.
+3. Copy the token. It lasts a short time, so do steps 3 and 4 straight away.
 
-### 3. Connect
+### 3. Check your access first (changes nothing)
+
+```bash
+python yk.py fb-access
+```
+
+It lists the permissions, your roles on the Page, and whether you can post and read results. The studio only accepts the Page set as `page_id` in `config.yaml`.
+
+### 4. Connect
 On your own computer, in the project folder:
 
 ```bash
@@ -41,7 +49,7 @@ It asks for the App ID, App secret and token without showing them, swaps them fo
 
 **Never paste a token or the App secret into a chat.**
 
-### 4. Test with a private draft
+### 5. Test with a private draft
 
 ```bash
 python yk.py fb-test --draft yk007
@@ -49,12 +57,12 @@ python yk.py fb-test --draft yk007
 
 Find the draft in Meta Business Suite. Check the picture, sound, caption and AI label, then delete the draft.
 
-### 5. Switch the app to Live
+### 6. Switch the app to Live
 This matters: while an app is in Development mode, [its posts are visible only to people with a role on the app](https://developers.facebook.com/documentation/development/build-and-test/app-modes). Meta asks for an icon (use `brand/app-icon.png`), a privacy policy link and data deletion instructions. A free Google Sites page is enough to hold those.
 
 You are only publishing to your own Page as the app's admin, and Meta's documentation says standard access covers people with a role on the app. So App Review should not be needed. If the dashboard asks for it anyway, keep using way A until it is granted.
 
-### 6. Approve and schedule
+### 7. Approve and schedule
 
 ```bash
 python yk.py review
@@ -78,8 +86,8 @@ The job is off until you switch it on. Under **Settings > Secrets and variables 
 
 | You see | Do this |
 |---|---|
-| "token is no longer valid" | Repeat steps 2 and 3 |
+| "token is no longer valid" | Repeat steps 2 and 4 |
 | "missing a permission" | Generate the token again with all four permissions ticked |
 | `needs_check` in the calendar | An upload was interrupted. Look in Meta Business Suite first, so nothing goes out twice |
 | "its publish time has passed" | `python yk.py plan --redo`, then push again |
-| Only you can see the posts | The app is still in Development mode: step 5 |
+| Only you can see the posts | The app is still in Development mode: step 6 |

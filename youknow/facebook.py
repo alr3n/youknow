@@ -34,6 +34,9 @@ def creds():
     page, token = os.environ.get("FB_PAGE_ID"), os.environ.get("FB_PAGE_TOKEN")
     if not page or not token:
         raise SystemExit("Facebook is not connected yet. Follow docs/FACEBOOK_SETUP.md to get FB_PAGE_ID and FB_PAGE_TOKEN.")
+    want = config()["publishing"].get("page_id")
+    if want and page != want:
+        raise SystemExit(f"FB_PAGE_ID is {page}, but config.yaml only allows Page {want}. Nothing was sent.")
     return page, token
 
 
@@ -59,6 +62,31 @@ def call(method, path, token, **kw):
 def whoami():
     page, token = creds()
     return call("GET", page, token, params={"fields": "id,name,followers_count"})
+
+
+NEEDED = {"pages_show_list": "find the Page", "pages_read_engagement": "read the Page",
+          "read_insights": "read results", "pages_manage_posts": "schedule videos"}
+
+
+def access_report(token):
+    """What a login token may do. Reads only: it never changes or posts anything."""
+    have = {p["permission"] for p in call("GET", "me/permissions", token).get("data", []) if p["status"] == "granted"}
+    pages = call("GET", "me/accounts", token, params={"fields": "id,name,category,tasks,followers_count,is_published", "limit": 100}).get("data", [])
+    out = ["Permissions"] + [f"  {'yes' if k in have else 'NO '}  {k} ({why})" for k, why in NEEDED.items()]
+    extra = sorted(have - set(NEEDED) - {"public_profile"})
+    if extra:
+        out.append("  also granted, not needed by the studio: " + ", ".join(extra))
+    want = config()["publishing"].get("page_id")
+    p = next((p for p in pages if p["id"] == want), None)
+    if not p:
+        return out + [f"Page {want}: NOT visible to this login. Tick it when Facebook asks which Pages to share."
+                      " If it belongs to a business portfolio, the token may also need business_management."]
+    tasks = p.get("tasks", [])
+    return out + [f"Page: {p['name']} ({p.get('category', 'no category')}), {p.get('followers_count', '?')} followers, "
+                  + ("published" if p.get("is_published") else "NOT published"),
+                  f"Your roles: {', '.join(tasks) or 'none'}",
+                  "Can create posts: " + ("yes" if "CREATE_CONTENT" in tasks else "NO"),
+                  "Can read results: " + ("yes" if "ANALYZE" in tasks else "NO")]
 
 
 def _wait_processed(vid, token, tries=40, pause=15):

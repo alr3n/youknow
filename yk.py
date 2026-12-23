@@ -187,6 +187,11 @@ def connect(a):
     pages = facebook.call("GET", "me/accounts", r["access_token"], params={"fields": "id,name,access_token,tasks"}).get("data", [])
     if not pages:
         sys.exit("That login manages no Pages, or the Page was not ticked when you approved the app.")
+    want = config()["publishing"].get("page_id")
+    if want:
+        pages = [p for p in pages if p["id"] == want]
+        if not pages:
+            sys.exit(f"That login does not include Page {want}. Tick it when Facebook asks which Pages to share.")
     for n, p in enumerate(pages, 1):
         print(f"{n}. {p['name']}")
     p = pages[int(input("Which Page? ")) - 1] if len(pages) > 1 else pages[0]
@@ -196,6 +201,16 @@ def connect(a):
     env.touch(mode=0o600)
     env.write_text(f"FB_PAGE_ID={p['id']}\nFB_PAGE_TOKEN={p['access_token']}\n")
     print(f"Connected to {p['name']}. Saved in .env. Now run: python yk.py fb-test --draft yk007")
+
+
+def fbaccess(a):
+    """Read-only: what may this login do with the Page?"""
+    import os
+    from getpass import getpass
+
+    from youknow import facebook
+    token = os.environ.get("FB_USER_TOKEN") or getpass("User token from Graph API Explorer (hidden): ").strip()
+    print("\n".join(facebook.access_report(token)))
 
 
 def fbtest(a):
@@ -272,6 +287,7 @@ def main():
     q = add("push", push, "hand approved videos to Facebook's scheduler")
     q.add_argument("--dry-run", action="store_true")
     add("connect", connect, "connect your Facebook Page")
+    add("fb-access", fbaccess, "read-only: check your permissions on the Page")
     add("fb-test", fbtest, "check the Facebook connection").add_argument("--draft", metavar="ID", help="also upload this video as a private draft")
     q = add("stats", stats, "pull results and write data/insights.md")
     q.add_argument("--report-only", action="store_true")

@@ -27,6 +27,7 @@ schedule:
   ramp: [3, 1]            # change to [3] for three every day
 
 publishing:
+  page_id: "1505541999313671"   # the YouKnow Page. The publisher refuses any other Page
   graph_version: v27.0
   ai_label: true          # tells Facebook the video was made with AI. Meta requires it for realistic AI voices.
   auto_approve: false     # true = videos that pass every check skip your review
